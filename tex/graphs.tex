@@ -1,0 +1,237 @@
+% graphs.tex
+% All figures of the paper. Each command below expands to one complete figure with its
+% caption and label. main.tex reads this file in its preamble and calls the command at
+% the place of the figure. The figures need tikz with the libraries arrows.meta and calc,
+% which main.tex loads.
+%
+%   command       label         subsection that contains the figure
+%   \FigShare     fig:share     Sharing a letter among rows (sec:share)
+%   \FigOffsets   fig:offsets   One construction for many offsets (sec:offset)
+%   \FigGroups    fig:groups    Refinement passes (sec:passes)
+%   \FigPass      fig:pass      One round (sec:round)
+%   \FigSlope     fig:slope     The cost of missing a window (sec:missing)
+
+% ---------- fig:share
+\newcommand{\FigShare}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.96cm,>=Stealth]
+ \definecolor{leftcell}{RGB}{16,78,128}
+ \definecolor{rightcell}{RGB}{10,112,88}
+ \fill[black!5] (0,1.20) rectangle (14,1.88);
+ \fill[leftcell!10] (3,1.20) rectangle (11,1.88);
+ \draw[black!68] (0,1.20) rectangle (14,1.88);
+ \foreach \z in {3,11} \draw[black!68] (\z,1.20) -- (\z,1.88);
+ \foreach \z in {0,3,11,14}\node[above] at (\z,1.9){$\z$};
+ \node at (1.5,1.54){$Y_1$};
+ \node at (7,1.54){$Y_2$};
+ \node at (12.5,1.54){$Y_3$};
+ \node[left] at (-.2,1.54){target};
+ \draw[black!45,dashed] (3,1.2)--(3,-.16);
+ \draw[black!45,dashed] (11,1.2)--(11,-.16);
+ \draw[leftcell,line width=1.3pt] (0,.68) -- (6,.68);
+ \draw[rightcell,line width=1.3pt] (6,.68) -- (14,.68);
+ \foreach \z in {0,6,14}\fill (\z,.68) circle (1.6pt);
+ \node[leftcell,above] at (1.85,.68){row $1$};
+ \node[rightcell,above] at (12.35,.68){row $2$};
+ \node[above] at (6,.68){$6$};
+ \node[left] at (-.2,.68){partition};
+ \draw[leftcell,<->,thick] (3,.04) -- node[fill=white,inner sep=2pt] {$3$} (6,.04);
+ \draw[rightcell,<->,thick] (6,.04) -- node[fill=white,inner sep=2pt] {$5$} (11,.04);
+ \draw[black!55,dashed] (6,.64)--(6,-.16);
+\end{tikzpicture}
+\caption{The two rows receive three and five units of $Y_2$. If each full saving is $15$, the
+partial savings are $5$ and $9$. Keeping just the first pair saves $15$.}
+\label{fig:share}
+\end{figure}}
+
+% ---------- fig:offsets
+\newcommand{\FigOffsets}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \definecolor{pref}{RGB}{16,78,128}
+  \definecolor{equal}{RGB}{10,112,88}
+  \fill[pref!8] (0,2.13)--(7.2,2.13)--(8.5,.69)--(1.3,.69)--cycle;
+  \fill[equal!11] (7.2,2.13)--(8.8,2.13)--(12.8,.69)--(11.2,.69)--cycle;
+  \foreach \i in {0,1.2,...,7.2}
+     \draw[pref!65] (\i,2.13)--({\i+1.3},.69);
+  \foreach \i in {7.2,7.6,...,8.8}
+     \draw[equal!80] (\i,2.13)--({\i+4},.69);
+  \fill[black!7] (8.8,2.13) rectangle (10.4,2.82);
+  \fill[black!7] (0,0) rectangle (1.3,.69);
+  \fill[black!7] (8.5,0) rectangle (11.2,.69);
+  \draw (0,2.13) rectangle (10.4,2.82);
+  \draw (0,0) rectangle (12.8,.69);
+  \foreach \i in {7.2,8.8} \draw (\i,2.13)--(\i,2.82);
+  \foreach \i in {1.3,8.5,11.2} \draw (\i,0)--(\i,.69);
+  \node[left] at (-.12,2.475) {source};
+  \node[left] at (-.12,.345) {target};
+  \node at (3.6,2.475) {$P$};
+  \node at (8,2.475) {$Z$};
+  \node at (9.6,2.475) {$R$};
+  \node at (.65,.345) {$t$};
+  \node at (4.9,.345) {$\lvert P\rvert$};
+  \node at (9.85,.345) {$T-t$};
+  \node at (12,.345) {$Z$};
+  \draw[<->,black!70] (0,-.30)--node[midway,fill=white,inner sep=2pt] {$P'$} (11.2,-.30);
+\end{tikzpicture}
+\caption{Matching the two copies of $Z$ leaves $T$ unpaired positions of $P'$.
+Placing $t$ of them first reaches offset $t$ at the same total gap cost.}
+\label{fig:offsets}
+\end{figure}}
+
+% ---------- fig:groups
+\newcommand{\FigGroups}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.92cm,y=1cm,>=Stealth,
+  rootn/.style={fill=rootc,draw=rootc,minimum size=4.2pt,inner sep=0pt},
+  intn/.style={circle,fill=white,draw=intc,line width=.7pt,minimum size=4.2pt,inner sep=0pt},
+  edge/.style={black!45},
+  cont/.style={contc,line width=1.5pt}]
+ \definecolor{rootc}{RGB}{166,58,13}
+ \definecolor{intc}{RGB}{16,78,128}
+ \definecolor{contc}{RGB}{10,112,88}
+ % groups of depths
+ \fill[black!4] (-4.6,.4) rectangle (4.6,-2.0);
+ \fill[black!9] (-4.6,-2.0) rectangle (4.6,-4.4);
+ \draw[black!45,dashed] (-4.6,-2.0) -- (4.6,-2.0);
+ \draw[black!45,dashed] (-4.6,-4.4) -- (4.6,-4.4);
+ \node[left] at (-4.7,0) {depth $0$};
+ \node[left] at (-4.7,-2.4) {depth $h$};
+ \node[left] at (-4.7,-4.8) {depth $2h$};
+ \node[right] at (4.7,0) {first string};
+ \node[right] at (4.7,-2.4) {second string};
+ \node[right] at (4.7,-4.8) {third string};
+ % edges of the first group
+ \foreach \x in {-2,2} \draw[edge] (0,0) -- (\x,-.8);
+ \foreach \x/\y in {-2/-3,-2/-1,2/1,2/3} \draw[edge] (\x,-.8) -- (\y,-1.6);
+ \foreach \x in {-3,-1,1,3} { \draw[edge] (\x,-1.6) -- (\x-.5,-2.4); \draw[edge] (\x,-1.6) -- (\x+.5,-2.4); }
+ % the second group and the roots below it
+ \foreach \x in {-3.5,-2.5,-1.5,-.5,.5,1.5,2.5,3.5} {
+   \draw[edge] (\x,-2.4) -- (\x-.36,-4.05) -- (\x+.36,-4.05) -- cycle;
+   \foreach \dx in {-.24,.24} { \draw[edge] (\x+\dx,-4.05) -- (\x+\dx,-4.8); \node[rootn,minimum size=3pt] at (\x+\dx,-4.8) {}; }
+ }
+ % a continuation through the first group
+ \draw[cont] (-2,-.8) -- (0,0) -- (2,-.8);
+ \draw[cont] (1,-1.6) -- (2,-.8) -- (3,-1.6);
+ \draw[cont] (2.5,-2.4) -- (3,-1.6) -- (3.5,-2.4);
+ % nodes
+ \foreach \x in {-2,2} \node[intn] at (\x,-.8) {};
+ \foreach \x in {-3,-1,1,3} \node[intn] at (\x,-1.6) {};
+ \node[rootn] at (0,0) {};
+ \foreach \x in {-3.5,-2.5,-1.5,-.5,.5,1.5,2.5,3.5} \node[rootn] at (\x,-2.4) {};
+ % labels
+ \node[rootc,above] at (0,.42) {\small group root: $d_t$ is the price of the chosen continuation};
+ \node[intc,left] at (-3.15,-1.6) {\small$d_t=R_t$};
+ \node[contc,left,align=right,inner sep=1pt] at (-2.3,-.6) {\small stops at an\\\small earlier price};
+\end{tikzpicture}
+\caption{Groups of $h$ depths. Each group has one string of fair bits, which serves all choices at
+its top depth. At a group root the algorithm chooses a continuation through the group and pays its
+price, and at the other internal nodes $d_t=R_t$. Once the initial table and the strings of the
+deeper groups are fixed, every table strictly below a group root is fixed
+(Lemma~\ref{lem:conditional}).}
+\label{fig:groups}
+\end{figure}}
+
+% ---------- fig:pass
+\newcommand{\FigPass}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.75cm,y=1cm,>=Stealth,
+  tab/.style={draw=black!68,rounded corners=1.5pt,minimum height=6mm,minimum width=8.5mm,inner sep=2.5pt},
+  rd/.style={->,black!72}]
+ \definecolor{earlyc}{RGB}{16,78,128}
+ \definecolor{currc}{RGB}{166,58,13}
+ \node[left] at (-.8,2.6) {node};
+ \node[left] at (-.8,0) {children};
+ % children
+ \node[tab] (cU) at (0,0) {$U$};
+ \node[tab] (crm) at (1.6,0) {$r_{-1}$};
+ \node[tab] (cr0) at (3.2,0) {$r_0$};
+ \node (crd) at (4.5,0) {$\cdots$};
+ \node[tab] (crS) at (5.9,0) {$r_{S-2}$};
+ \node[tab,earlyc] (cd) at (10.7,0) {$d_0,\dots,d_{t-1}$};
+ \node[tab,currc,thick] (cdt) at (16.5,0) {$d_t$};
+ % node
+ \node[tab] (U) at (0,2.6) {$U$};
+ \node[tab] (r0) at (3.2,2.6) {$r_0$};
+ \node[tab] (r1) at (4.8,2.6) {$r_1$};
+ \node (rd) at (6.1,2.6) {$\cdots$};
+ \node[tab] (rS) at (7.5,2.6) {$r_{S-1}$};
+ \node[tab] (phi) at (9.6,2.6) {$\phi=d_0$};
+ \node[tab] (F) at (11.9,2.6) {$F_t$};
+ \node[tab] (R) at (13.9,2.6) {$R_t$};
+ \node[tab] (d) at (15.9,2.6) {$d_t$};
+ \node[tab] (Up) at (18.3,2.6) {$U'$};
+ % smoothing
+ \draw[rd] (cU) -- (crm);
+ \draw[rd] (crm) -- (r0);
+ \draw[rd] (cr0) -- node[right=1pt,pos=.42] {$\cG$} (r1);
+ \draw[rd] (crS) -- (rS);
+ \draw[black!72] (r0.north) |- (8.4,3.25) node[pos=.75,above] {\small average};
+ \draw[black!72] (r1.north) -- (4.8,3.25);
+ \draw[black!72] (rS.north) -- (7.5,3.25);
+ \draw[rd] (8.4,3.25) -| (phi.north);
+ % rounds
+ \draw[rd] (phi) -- (F);
+ \draw[rd] (F) -- (R);
+ \draw[rd] (R) -- (d);
+ \draw[rd] (d) -- node[below=3pt] {\small$t=S$} (Up);
+ \draw[rd,earlyc] (cd) -- node[left=2pt,pos=.5] {\small strip paths} (F.south);
+ \draw[rd,earlyc] (cd.north east) -- node[below right=-1pt,pos=.45] {\small proposals} (R.south west);
+ \draw[rd,currc,thick] (cdt) -- node[right=3pt,pos=.4] {\small current prices} (R.south east);
+ % output
+ \draw[rd] (U.north) -- (0,3.9) -| (Up.north);
+ \node[above] at (12.2,3.9) {\small$U'=\min\{U,\floor{\nu d_S/(1-\omega)}\}$};
+\end{tikzpicture}
+\caption{The tables of one pass at an internal node, and the tables of its children that each of
+them reads. The smoothing and $F_t$ read only tables that are complete before round $t$, whereas
+$R_t$ reads $d_t$ at the children. At a group root, $d_t$ is set by a realization instead of
+$R_t$.}
+\label{fig:pass}
+\end{figure}}
+
+% ---------- fig:slope
+\newcommand{\FigSlope}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,>=Stealth]
+  \definecolor{keptc}{RGB}{0,109,91}
+  \definecolor{dropc}{RGB}{166,58,13}
+  \definecolor{travc}{RGB}{23,69,107}
+  \draw[->] (-0.1,0) -- (10.9,0);
+  \node[below right] at (10.9,-0.05) {prefix price};
+  \draw[->] (0,-0.1) -- (0,4.05);
+  \node[right] at (0.1,4.05) {displacement};
+  \draw[black!30,dashed] (0,3.36) -- (10,3.36);
+  \draw[black!30,dashed] (0,2.76) -- (3.73,2.76);
+  \foreach \x/\y in {3.73/2.76,5.22/2.76,8.07/3.36,10/3.36}
+    \draw[black!30,dashed] (\x,0) -- (\x,\y);
+  \draw[travc,thick] (0,0) -- (9.4,3.914);
+  \node[travc,above left] at (9.1,3.85) {line of slope $s$};
+  \draw[keptc,very thick] (0,0) -- (2.46,0.21) -- (5.22,2.76) -- (7.05,2.35) -- (10,3.36);
+  \foreach \p in {(0,0),(2.46,0.21),(5.22,2.76),(7.05,2.35),(10,3.36)}
+    \fill[keptc] \p circle (1.7pt);
+  \node[keptc,right] at (10.1,3.36) {$Q$};
+  \fill[travc] (8.07,3.36) circle (1.7pt);
+  \draw[dropc,thick,->] (5.22,2.76) -- (3.78,2.76);
+  \fill[dropc] (3.73,2.76) circle (1.7pt);
+  \node[dropc,above] at (4.5,2.8) {$\phi(Q_{\le j})-p_j(k)$};
+  \draw[dropc,thick,<->] (3.73,2.68) -- (3.73,1.6);
+  \draw[travc,thick,<->] (5.22,2.68) -- (5.22,2.22);
+  \node[dropc,left,inner sep=2pt] at (3.73,2.14) {\small$z_{\le j}(k)-s\,p_j(k)$};
+  \node[travc,right,inner sep=2pt] at (5.34,1.93) {\small$z_{\le j}(k)-s\,\phi(Q_{\le j})$};
+  \node[left] at (-0.05,3.36) {$z$};
+  \node[left] at (-0.05,2.76) {$z_{\le j}(k)$};
+  \node[below] at (3.73,-0.05) {$p_j(k)$};
+  \node[below] at (5.22,-0.05) {$\phi(Q_{\le j})$};
+  \node[below] at (8.07,-0.05) {$\phi$};
+  \node[below] at (10,-0.05) {$\phi(Q)$};
+\end{tikzpicture}
+\caption{The prefix $Q_{\le j}$ ends at cut $k$ with displacement $z_{\le j}(k)$. Taking the
+cheapest prefix to $k$ moves the point left from price $\phi(Q_{\le j})$ to $p_j(k)$.
+The window test measures its vertical distance from the line there.}
+\label{fig:slope}
+\end{figure}}

@@ -1,49 +1,49 @@
 # Metric-Weighted Edit Distance
 
-## Extending OpenAI's Family 121 Framework
+**[An Almost-Linear Approximation Scheme for Weighted Edit Distance over Arbitrary Metrics](paper/main.pdf)**
 
-This repository shares the manuscript **An Almost-Linear Approximation Scheme for Metric-Weighted Edit Distance** and an independent technical explanation of OpenAI's **An Almost-Linear Approximation Scheme for Edit Distance**, catalogue family 121.
+Jihan Wang
 
-The manuscript adapts the unit-cost refinement framework to arbitrary metric weights. It also retunes the parameters to obtain a sharper explicit expected-work bound. These are separate contributions: the retuning applies to unit costs as well.
+[LaTeX source](tex/main.tex) · [Figures](tex/graphs.tex) · [Bibliography](tex/ref.bib) · [October 2026 version](https://github.com/Jihan-Wang/metric-weighted-edit-distance/blob/f2129093b8bcdfa154a662f22b0debc1ff109798/paper/main.pdf)
 
-This is an independent research repository. It is not an official OpenAI repository.
+The manuscript gives a randomized algorithm that lists the matched positions of an alignment in order and returns its exact cost. Edit costs come from a metric on the alphabet and a gap symbol. The ratio between positive costs can be arbitrarily large.
 
+## Main result
 
-
-## Manuscript claim
-
-Let $`x,y`$ be the input strings and let $`N=|x|+|y|`$. Let $`w`$ be a metric on the alphabet augmented with a gap symbol $`\bot`$. Deletion, insertion, and substitution costs are $`w(a,\bot)`$, $`w(\bot,b)`$, and $`w(a,b)`$, respectively. Write $`D=\mathrm{WED}_w(x,y)`$.
-
-For every fixed rational $`\varepsilon>0`$, the manuscript claims a randomized scalar estimator satisfying
+Let $`N \ge 2`$ be the total input length and let $`D`$ be the minimum alignment cost. Fix $`c>0`$ and $`0<\zeta<1/2`$. For every $`\varepsilon\ge (\log_2(N+2))^{-\zeta}`$, Theorem 1.1 gives an alignment of cost $`\widehat D`$ such that
 
 ```math
-\Pr\{D\le\widehat D\le(1+\varepsilon)D\}\ge\frac56,
-\qquad
-\mathbb E T(N)\le N^{1+O(\log\log\log N/\log\log N)}.
+\Pr\bigl[D \le \widehat D \le (1+\varepsilon)D\bigr] \ge 1-N^{-c}.
 ```
 
-The theorem uses constant-time exact queries to a deterministic metric oracle and constant-time exact real arithmetic. Finite binary control and fair random bits are charged. The expected-work bound is unconditional and uniform over positive cost ratios. Constants and the input-size cutoff may depend on the fixed accuracy. The construction uses polynomial workspace and terminates on every random-bit sequence.
+Every run takes $`N^{1+o(1)}`$ time, uses polylogarithmic working space and draws $`O(\log N)`$ fair random bits. These bounds include writing the alignment and computing its cost. If $`D=0`$, the algorithm always returns zero.
 
-This is a theoretical construction with scalar output. The repository does not contain an executable implementation of the approximation algorithm or a formal proof certificate. Component-wise manual audits found no theorem-breaking defect in the checked proof chain under the stated model. Community review remains useful, especially at the interfaces between normalization, seed construction, refinement, and total-work accounting.
+The model assumes read-only input, sequential output, constant-time metric queries and exact real arithmetic. Section 3 also gives the word RAM formulation for word-sized integer costs.
 
-## Where the runtime improvement comes from
+## Reading the paper
 
-OpenAI states a fixed-accuracy $`N^{1+o(1)}`$ bound for unit-cost edit distance. Expanding its displayed parameter schedule gives the conservative upper bound
+- Section 2 gives a technical overview. Section 4 states the partition problem that connects the two parts of the proof.
+- Part I reduces weighted alignment to ordered partitions and recovers an alignment from the cuts. Section 9 gives lower bounds on metric queries and random bits.
+- Part II adapts the refinement method of [OpenAI's unit-cost scheme](https://github.com/openai/math/blob/main/preprints/An-Almost-Linear-Approximation-Scheme-for-Edit-Distance-September-24-2026/paper.pdf) to find the cuts. Sections 15 and 16 account for the target scans, running time and working space.
 
-```math
-N^{1+O((\log\log\log N)^{-1/4})}.
+The [companion reading guide](paper/rewrite.pdf) explains the unit-cost scheme in OpenAI's catalogue family 121. This repository is independent of OpenAI.
+
+## Building the manuscript
+
+With pdfLaTeX, BibTeX and latexmk installed, run the following commands from the repository root. Keep all three source files together.
+
+```sh
+cd tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 ```
 
-Our sharper explicit bound comes from a different parameter schedule and sharper depth, dimension, and dependency estimates. It also holds for unit costs through the current construction's specialization. The comparison concerns analyzed upper bounds. It does not establish a lower bound on OpenAI's algorithm or global optimality of either schedule. 
+The build produces `tex/main.pdf`. The [published PDF](paper/main.pdf) is in `paper/`.
 
-## Sources
+## Related work
 
-- [OpenAI, An Almost-Linear Approximation Scheme for Edit Distance, September 24, 2026](https://github.com/openai/math/blob/main/preprints/An-Almost-Linear-Approximation-Scheme-for-Edit-Distance-September-24-2026/paper.pdf).
-- [Das, Kipouridis, and Kociumaka, Metric Weighted Edit Distance, arXiv:2609.20796v1](https://arxiv.org/abs/2609.20796v1).
-- [Mader, Tavasoli, and Wang, A Strongly Subquadratic Approximation for Weighted Edit Distance over Arbitrary Metrics, arXiv:2609.14873v1](https://arxiv.org/abs/2609.14873v1).
-
-The weighted papers supply related gap-mass, simplification, local-query, and distance-bracketing tools. The manuscript identifies their use separately from its adaptation of OpenAI's refinement. The reading guide is our exposition, not an upstream manuscript or an endorsement by its authors.
+- [Das, Kipouridis, and Kociumaka, Metric Weighted Edit Distance](https://arxiv.org/abs/2609.20796v1)
+- [Mader, Tavasoli, and Wang, A Strongly Subquadratic Approximation for Weighted Edit Distance over Arbitrary Metrics](https://arxiv.org/abs/2609.14873v1)
 
 ## Corrections and discussion
 
-Report of proof issue or suggestion of expository change are welcome. Please identify the document version, section, and exact claim. State the missing implication or counterexample whenever possible.
+Reports of proof issues and suggestions for improving the exposition are welcome. Please identify the document version, section and exact claim. Include the missing implication or a counterexample when possible.
